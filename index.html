@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alameda County Fair — Student Awards Lookup</title>
+<meta name="description" content="Find your student's winning entries and photos at the Alameda County Fair. Search by last name.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎡</text></svg>">
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="badge">🎡</div>
+    <div>
+      <h1 id="fairName">Alameda County Fair</h1>
+      <p id="fairSubtitle">Student Awards Lookup</p>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- SEARCH VIEW -->
+  <section id="searchView">
+    <div class="card search-card">
+      <h2>Find Your Student's Awards 🏆</h2>
+      <p class="hint">Enter the student's last name to see their winning entries and photos.</p>
+      <form id="searchForm">
+        <label>
+          Last Name <span class="required">*</span>
+          <input id="lastName" type="text" placeholder="e.g. Smith" autocomplete="family-name" required>
+        </label>
+        <div class="row">
+          <label>
+            First Initial <span class="optional">(optional)</span>
+            <input id="firstInitial" type="text" maxlength="1" placeholder="e.g. J">
+          </label>
+          <label>
+            Grade <span class="optional">(optional)</span>
+            <select id="grade">
+              <option value="">Any grade</option>
+              <option>Pre-K</option><option>K</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+              <option>9</option><option>10</option><option>11</option><option>12</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="btn-primary" id="searchBtn">Search Awards</button>
+        <p id="statusMsg" class="status"></p>
+      </form>
+    </div>
+
+    <div id="resultsSection" class="hidden">
+      <h3 id="resultsTitle">Matching Students</h3>
+      <p class="hint">Tap your student to see all their awards and photos.</p>
+      <div id="resultsList"></div>
+      <div id="noResults" class="card hidden">
+        <p><strong>No matches found.</strong></p>
+        <p class="hint">Check the spelling of the last name, or try without the first initial / grade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENT DETAIL VIEW -->
+  <section id="detailView" class="hidden">
+    <button class="btn-back" id="backBtn">← Back to results</button>
+    <div class="card student-header">
+      <h2 id="studentName"></h2>
+      <p id="studentMeta" class="hint"></p>
+      <p id="studentSummary"></p>
+    </div>
+    <div id="gallery" class="gallery"></div>
+  </section>
+
+  <footer class="footer">
+    <p>Alameda County Fair — Congratulations to all our winners!</p>
+    <p class="hint" id="demoNote"></p>
+  </footer>
+</main>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox hidden">
+  <button class="lightbox-close" id="lightboxClose">✕</button>
+  <img id="lightboxImg" alt="Award photo enlarged">
+  <div id="lightboxCaption" class="lightbox-caption"></div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

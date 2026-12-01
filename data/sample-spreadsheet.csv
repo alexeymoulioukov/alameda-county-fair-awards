@@ -1,0 +1,4 @@
+StudentID,FirstName,LastName,Grade,School,Category,ProjectTitle,Placing,AwardTitle,ImageURL
+1001,Jordan,Smith,5,Example Elementary,Photography,Sunset Over the Bay,1st Place,Blue Ribbon,https://example.com/photo1.jpg
+1001,Jordan,Smith,5,Example Elementary,Baking,Chocolate Chip Cookies,2nd Place,Red Ribbon,https://example.com/photo2.jpg
+1002,Jamie,Smith,8,Example Middle School,Fine Art,Mountain Watercolor,Best of Show,Best of Show,https://example.com/photo3.jpg
